@@ -3,39 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>portofolio fermando rabbani — Portofolio</title>
+<title>Fermando Rabbani — Portofolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a class="logo" href="#top">clancy</a>
+<div class="video-bg" aria-hidden="true">
+  <img id="bg-media" src="assets/img/video/bg-1.jpg" alt="Latar Belakang">
+  <video id="bg-video" muted loop playsinline style="display:none;"></video>
+</div>
+
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top">I AM CLANCY</a>
     <div class="right">
-      <div class="links"><a href="#tentang">Tentang</a><a href="#pengalaman">Pengalaman</a><a href="#proyek">Proyek</a><a href="#kontak">Kontak</a></div>
+      <div class="links">
+        <a href="#musik">Musik</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#artikel">Artikel</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+
+      <div class="nav-music" aria-label="Kontrol musik cepat">
+        <button type="button" id="nav-play-btn" class="nav-music-btn" title="Putar / Jeda Lagu">&#9654;</button>
+        <a href="#musik" class="nav-music-title" id="nav-song-title">Clancy Theme</a>
+        <button type="button" id="nav-next-btn" class="nav-music-next" title="Lagu Berikutnya">&#9654;&#9654;</button>
+      </div>
+
       <div class="teams" role="group" aria-label="Pilih tim warna">
         <button type="button" id="red" aria-pressed="true">RED</button>
         <button type="button" id="blu" aria-pressed="false">BLU</button>
       </div>
     </div>
-  </nav>
+  </div>
+</nav>
 
+<div class="wrap">
   <header class="hero" id="top">
     <div>
       <h1>Fermando Rabbani <br></h1>
       <div class="tag">Mahasiswa Sistem Informasi Universitas Tanjungpura &amp; Web Dev</div>
-      <p>Saya mahasiswa baru jurusan sistem informasi,ini adalah portofolio saya secara singkat.</p>
+      <p>Saya mahasiswa baru jurusan sistem informasi, ini adalah portofolio saya secara singkat.</p>
       <div class="btns">
-    
         <a class="btn alt" href="#kontak">Hubungi saya</a>
       </div>
     </div>
     <div>
       <div class="badge">
         <div class="pframe" id="frame">
-          <img src="assets/img/foto-profil.jpg" id="pic" 
+          <img src="assets/img/foto-profil.jpg" id="pic" alt="Foto Profil Fermando">
           <svg viewBox="0 0 100 100" role="img" aria-label="Avatar siluet">
             <circle cx="50" cy="40" r="19" fill="#2B2421"/>
             <path d="M12 100 Q14 64 50 64 Q86 64 88 100Z" fill="#2B2421"/>
@@ -47,30 +68,75 @@
     </div>
   </header>
 
+  <section id="musik">
+    <h2>Lagu &amp; Album Favorit</h2>
+    <p class="sub">I am a  citizen,I am escapee,and I am an exception to the rule.</p>
+
+    <div class="music-grid">
+      <div class="player-box">
+        <div class="player-top">
+          <div class="album-cover" id="cover-lagu">
+            <img id="img-lagu" src="" alt="Cover Album" style="display:none;">
+            <svg id="vinyl-icon" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" fill="#201B18" stroke="#F8F1E1" stroke-width="2"/>
+              <circle cx="50" cy="50" r="32" fill="none" stroke="#463C34" stroke-width="1.5"/>
+              <circle cx="50" cy="50" r="22" fill="none" stroke="#463C34" stroke-width="1.5"/>
+              <circle cx="50" cy="50" r="14" fill="var(--team)"/>
+              <circle cx="50" cy="50" r="4" fill="#F8F1E1"/>
+            </svg>
+          </div>
+          <div class="track-info">
+            <span class="now-playing-badge" id="status-lagu">SIAP DIPUTAR</span>
+            <h3 id="judul-lagu">Judul Lagu</h3>
+            <p id="artis-lagu">Nama Artis • Nama Album</p>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <span id="waktu-jalan">0:00</span>
+          <input type="range" id="progress-lagu" value="0" min="0" max="100" aria-label="Durasi lagu">
+          <span id="waktu-total">0:00</span>
+        </div>
+
+        <div class="player-controls">
+          <button type="button" class="ctrl-btn" id="btn-prev" aria-label="Lagu sebelumnya">&#9664;&#9664;</button>
+          <button type="button" class="ctrl-btn play-main" id="btn-play" aria-label="Putar atau Jeda">&#9654; PLAY</button>
+          <button type="button" class="ctrl-btn" id="btn-next" aria-label="Lagu berikutnya">&#9654;&#9654;</button>
+        </div>
+
+        <audio id="audio-player"></audio>
+      </div>
+
+      <div class="playlist-box">
+        <h3>Daftar Putar &amp; Album</h3>
+        <ul class="track-list" id="daftar-lagu"></ul>
+      </div>
+    </div>
+  </section>
+
   <section id="tentang">
     <h2>Tentang saya</h2>
     <p class="sub">Siapa saya, apa yang saya pelajari, dan apa yang saya suka.</p>
     <div class="about">
       <div>
         <p>Halo, saya mahasiswa Sistem Informasi semester 1 yang tertarik pada pengembangan web dan desain antarmuka. Saya suka mengubah masalah sehari-hari menjadi aplikasi yang sederhana dan nyaman dipakai.</p>
-        <p>Di luar kuliah, saya suka mengotak-atik desain di Figma, mendengarkan musik, dan bermain game counter strike 2.</p>
+        <p>Di luar kuliah, saya suka mengotak-atik desain di Figma, mendengarkan musik, dan bermain game Counter-Strike 2.</p>
         <div class="edu">
           <b>S1 Sistem Informasi</b>
-          <span>Universitas Tanjungpura, 2026 – sekarang </span>
+          <span>Universitas Tanjungpura, 2026 – sekarang</span>
         </div>
       </div>
       <div class="item">
-        <h3>kemampuan</h3>
-
+        <h3>Kemampuan</h3>
         <ul>
           <li class="p">+ Minat kuat pada UI/UX dan web development game triple AAA</li>
           <li class="p">+ Cepat belajar dan nyaman bekerja dalam tim</li>
           <li class="n">− Tidak tahan melihat tampilan berantakan</li>
-          <li class="n">− kode acak acakan </li>
+          <li class="n">− Kode acak-acakan</li>
         </ul>
-        <div class="tags"><span>HTML &amp; CSS</span></span><span>Figma</span><span>UI/UX</span></div>
+        <div class="tags"><span>HTML &amp; CSS</span><span>Figma</span><span>UI/UX</span></div>
         <div class="learn">Sedang dipelajari</div>
-        <div class="tags" style="border:0;padding-top:0"><span>Python</span><span>HTML &amp; CSS</span><span>menjadi pro player cs2</span></div>
+        <div class="tags" style="border:0;padding-top:0"><span>Python</span><span>HTML &amp; CSS</span><span>Menjadi pro player CS2</span></div>
       </div>
     </div>
   </section>
@@ -81,52 +147,85 @@
     <ul class="timeline">
       <li><span class="when">2014</span><span class="kind">Pendidikan</span>
         <h3>SD MUHAMMADIYAH 2 PONTIANAK</h3>
-        <p>Menjalani pendidikan dasar selama  6 tahun </p></li>
+        <p>Menjalani pendidikan dasar selama 6 tahun.</p></li>
       <li><span class="when">2020</span><span class="kind">Pendidikan</span>
         <h3>SMP NEGERI 11 PONTIANAK</h3>
-        <p>Menjalani sekolah menengah pertama selama 3 tahun</p></li>
+        <p>Menjalani sekolah menengah pertama selama 3 tahun.</p></li>
       <li><span class="when">2023</span><span class="kind">Pendidikan</span>
         <h3>SMA NEGERI 10 PONTIANAK</h3>
-        <p>Menjalani sekolah menengah atas selama 3 tahun,mempersiapkan nilai yang terbaik untuk masuk ke pergurana tinggi</p></li>
+        <p>Menjalani sekolah menengah atas selama 3 tahun, mempersiapkan nilai yang terbaik untuk masuk ke perguruan tinggi.</p></li>
       <li><span class="when">2026 – sekarang</span><span class="kind">Pendidikan</span>
         <h3>S1 Sistem Informasi, Universitas Tanjungpura</h3>
         <p>Fokus pada pemrograman web, analisis sistem, dan perancangan basis data.</p></li>
-      
     </ul>
   </section>
 
   <section id="proyek">
     <h2>Proyek &amp; karya</h2>
-    <p class="sub">karya atau project yang pernah saya buat </p>
+    <p class="sub">Karya atau project yang pernah saya buat.</p>
     <div class="posters">
       <a class="poster" href="#">
-        <div class="band"><span>Sejarah</span><h3>Es krim Legendaris dari kota pontianak</h3></div>
-        <div class="body"><small>Makalah, 2023</small><p>menganalisis es krim legendaris dari kota pontianak.</p></div>
+        <div class="band"><span>Sejarah</span><h3>Es krim Legendaris dari kota Pontianak</h3></div>
+        <div class="body"><small>Makalah, 2023</small><p>Menganalisis es krim legendaris dari kota Pontianak.</p></div>
       </a>
       <a class="poster" href="#">
-        <div class="band"><span>sejarah</span><h3>ensiklopedia sejarah</h3></div>
-        <div class="body"><small>ensiklopedia, 2025</small><p>Membuat tugas besar sejarah dari perjuangan kemerdakaan hingga masa reformasi.</p></div>
-      </a>
-
+        <div class="band"><span>Sejarah</span><h3>Ensiklopedia Sejarah</h3></div>
+        <div class="body"><small>Ensiklopedia, 2025</small><p>Membuat tugas besar sejarah dari perjuangan kemerdekaan hingga masa reformasi.</p></div>
       </a>
     </div>
+  </section>
+
+  <section id="artikel">
+    <div class="blog-head">
+      <div class="blog-intro">
+        <div class="blog-kicker"><span></span> ARTIKEL</div>
+        <h2>PARTISI 1 DAN 2
+        </h2>
+        <p class="sub">Rangkuman materi selama partisi 1 dan 2</p>
+      </div>
+      <div class="blog-controls">
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="cari-artikel" placeholder="Cari artikel atau materi..." aria-label="Cari artikel">
+        </div>
+        <div class="filter-pills" id="filter-kategori" role="group" aria-label="Filter kategori artikel"></div>
+      </div>
+    </div>
+
+    <div class="posters" id="daftar-artikel"></div>
+    <p id="artikel-kosong" class="empty-msg" style="display:none;">Tidak ada artikel yang cocok dengan pencarian atau kategori tersebut.</p>
   </section>
 
   <section id="kontak" style="padding-top:72px">
     <div class="contact">
-      <h2>Mari bekerja sama</h2>
-      <a class="big" href="">andorabbani2018@gmail.com</a>
+      <h2>stay alive |-/</h2>
+      <a class="big" href="mailto:andorabbani2018@gmail.com">andorabbani2018@gmail.com</a>
       <div class="social">
         <a href="https://github.com/andorabbani2018-dot" target="_blank" rel="noopener">GitHub</a>
         <a href="https://steamcommunity.com/profiles/76561199138933663" target="_blank" rel="noopener">Steam</a>
         <a href="https://www.instagram.com/andorabbani?cplk=MTYyeWtiMzY2OGVubw%3D%3D&utm_source=qr" target="_blank" rel="noopener">Instagram</a>
-
       </div>
     </div>
   </section>
-
-  <footer>© 2026 Fermando Rabbani. Desain terinspirasi game, tidak berafiliasi dengan Valve atau Team Fortress.</footer>
+  <div class="article-modal" id="articleModal" aria-hidden="true">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="closeModal" aria-label="Tutup">&times;</button>
+    <div class="modal-meta">
+      <span class="modal-cat" id="modalCat">Kategori</span>
+      <span class="modal-date" id="modalDate">Tanggal</span>
+    </div>
+    <h2 id="modalTitle">Judul Materi</h2>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
 </div>
+
+  <footer>© 2026 Fermando Rabbani. Desain terinspirasi grup band, tidak berafiliasi dengan Twenty one pilots.</footer>
+</div>
+
+
 <script src="script.js"></script>
 </body>
 </html>
